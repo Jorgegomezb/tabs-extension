@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Emoji Favicons</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h3>Emoji Favicon Rules</h3>
+
+  <div id="rules"></div>
+ <hr />
+ <div id="newRule">
+    <h3>Add new rule</h3>
+  <input id="url" class="selector" placeholder="URL pattern (with *)" />
+  <!-- Emoji Selector Button -->
+   <div class="emoji-wrapper">
+    
+       <div id="emojiSelector" class="selector">
+         <span id="selectedEmoji">🚀</span> <span class="arrow">▼</span>
+       </div>
+     
+       <!-- Emoji Grid -->
+       <div id="emojiPicker" class="hidden"></div>
+   </div>
+  <button id="add">Add Rule</button>
+ </div>
+ 
+
+  <hr />
+
+  <!-- Bulk JSON editor -->
+  <button id="bulk">Bulk Edit (JSON)</button>
+  <div id="bulkEditor" style="display:none;">
+    <textarea id="json" rows="8" placeholder='[{"url": "https://...", "emoji": "✅"}]'></textarea>
+    <button id="saveJson">Save</button>
+    <button id="cancelJson">Cancel</button>
+  </div>
+
+  <hr />
+
+  <!-- Utility buttons -->
+  <button id="reloadPage">Reload Page</button>
+  <button id="copyRules">Copy Rules</button>
+  <button id="downloadRules">Download Rules</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+/* -------------------- */
+    /* Overall theme */
+    /* -------------------- */
+    html{
+        overflow-y: scroll;
+    }
+    body {
+      font-family: "Segoe UI", sans-serif;
+      width: 350px;
+      padding: 15px;
+      margin: 0;
+      background-color: #2b2b2b;
+      color: #e0e0e0;
+
+    }
+
+    h3 {
+      margin-top: 0;
+      color: #f0f0f0;
+      text-align: center;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #444;
+      margin: 10px 0;
+    }
+
+    /* -------------------- */
+    /* Inputs */
+    /* -------------------- */
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 10px;
+      font-size: 14px;
+      background-color: #3c3c3c;
+      color: #e0e0e0;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #aaa;
+    }
+
+    /* -------------------- */
+    /* Buttons */
+    /* -------------------- */
+    button {
+      background-color: #607d8b; /* soft pastel blue-grey */
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-right: 5px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background-color: #78909c;
+    }
+
+    button:disabled {
+      background-color: #444;
+      cursor: not-allowed;
+    }
+
+    /* -------------------- */
+    /* Rules list */
+    /* -------------------- */
+    #rules{
+        max-height: 210px;
+         overflow-y: auto;   /* or scroll */
+    }
+    .rule {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #3c3c3c;
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      font-size: 14px;
+      
+    }
+
+    .rule span {
+      font-size: 18px;
+    }
+
+    .rule small {
+      flex: 1;
+      margin-left: 8px;
+      color: #bbb;
+
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+  
+    /* -------------------- */
+    /* Bulk editor */
+    /* -------------------- */
+    #bulkEditor {
+      margin-top: 10px;
+    }
+
+    /* Emoji selector button */
+.selector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background-color: #3c3c3c;
+  cursor: pointer;
+  margin-bottom: 10px;
+  font-size: 18px; /* bigger emoji */
+  user-select: none;
+  transition: background 0.2s;
+}
+
+.selector:hover {
+  background-color: #505050;
+}
+
+/* Selected emoji inside selector */
+.selector #selectedEmoji {
+  font-size: 28px; /* make emoji larger */
+  line-height: 1;
+}
+
+/* Arrow */
+.selector .arrow {
+  font-size: 18px;
+  color: #ccc;
+  transition: transform 0.2s ease;
+}
+
+.emoji-wrapper {
+  position: relative;
+}
+
+/* Rotate arrow when picker is visible */
+#emojiPicker.visible + .selector .arrow {
+  transform: rotate(180deg);
+}
+
+/* Emoji Picker Grid */
+#emojiPicker {
+    position: absolute;
+  bottom: 100%;          /* pop UP */
+  left: 0;
+  margin-bottom: 8px;
+  display: grid; /* hidden by default */
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 8px;
+  /* POPUP LOOK */
+  background-color: #424242;              /* lighter than page */
+  border: 1px solid #555;
+  border-radius: 12px;
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.4);
+
+  z-index: 999;
+
+}
+
+#emojiPicker span {
+  cursor: pointer;
+  font-size: 26px; /* bigger emojis */
+  padding: 6px;
+  border-radius: 6px;
+  text-align: center;
+  transition: background 0.2s, transform 0.1s;
+}
+
+#emojiPicker span:hover {
+  background-color: #505050;
+  transform: scale(1.1);
+}
+
+
+#emojiPicker.hidden { display: none; }
