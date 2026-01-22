@@ -82,10 +82,7 @@ function applyRule() {
 
   const url = location.href;
   for (const rule of rules) {
-    console.log(rule.url)
-    console.log(url)
     if (wildcardToRegex(rule.url).test(url)) {
-        console.log("set emoji!")
       setFavicon(rule.emoji);
       return;
     }
