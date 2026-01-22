@@ -40,7 +40,7 @@ const selectedEmojiSpan = document.getElementById("selectedEmoji");
 
 
   emojiSelector.onclick = () => {
-    console.log("selecor click")
+
   emojiPicker.classList.toggle("hidden");
 
   const arrow = emojiSelector.querySelector(".arrow");
